@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Website ki basic information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Portfolio</title>
+
+    <style>
+
+        /* CSS Variables */
+        :root {
+            --primary: #2563eb;
+            --dark: #152238;
+            --light: #f1f5f9;
+        }
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Smooth scrolling ke liye */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Navigation ke andar wale links */
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            transition: color 0.3s;
+        }
+
+        /* Mouse le jane par color change hoga */
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* Main content ki width */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        /* Sabhi sections ki common styling */
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #00000010;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Profile Section */
+        .profile {
+            text-align: center;
+            background: linear-gradient(120deg, #2563eb, #1e40af);
+            color: white;
+        }
+
+        .profile img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .profile img:hover {
+            transform: scale(1.1);
+        }
+
+        .profile h1 {
+            font-size: 32px;
+            margin: 10px;
+        }
+
+        /* Span ki styling */
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* CSS Grid se columns banana */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background-color: var(--light);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #00000020;
+            border-color: var(--primary);
+        }
+
+        progress {
+            width: 100%;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        /* List ki styling */
+        ul, ol {
+            margin-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Table ki styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Har even row ka background change */
+        tr:nth-child(even) {
+            background-color: #eff6ff;
+        }
+
+        /* Form ki styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        /* Input par click karne ke baad */
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid var(--primary);
+            border-color: var(--primary);
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Mobile devices ke liye responsive design */
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .profile h1 {
+                font-size: 25px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 6px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Website ka Header -->
+    <header>
+
+        <h1>MyPortfolio</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- Main Content Start -->
+    <main class="container">
+
+        <!-- Student Profile -->
+        <section class="profile" id="home">
+
+            <img src="https://i.pravatar.cc/300?img=12"
+                 alt="Student Profile">
+
+            <h1>Rahul Sharma</h1>
+
+            <p>Student | Web Developer | Designer</p>
+
+            <small>Rajasthan, India</small>
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <p>
+                Hello, My name is <strong>Rahul Sharma</strong>.
+                I am learning
+                <span class="highlight">Web Development</span>.
+            </p>
+
+            <br>
+
+            <p>
+                My dream is to become a
+                <mark>Software Engineer</mark>.
+            </p>
+
+            <p>
+                I love <b>Coding</b> and <i>Designing</i>.
+            </p>
+
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+
+            <h2>My Skills</h2>
+
+            <div class="skills">
+
+                <div class="card">
+                    <h3>HTML</h3>
+                    <progress aria-label="HTML" value="90" max="100"></progress>
+                    <p>90%</p>
+                </div>
+
+                <div class="card">
+                    <h3>CSS</h3>
+                    <progress aria-label="CSS" value="75" max="100"></progress>
+                    <p>75%</p>
+                </div>
+
+                <div class="card">
+                    <h3>JavaScript</h3>
+                    <progress aria-label="JavaScript" value="60" max="100"></progress>
+                    <p>60%</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Unordered List -->
+        <section>
+
+            <h2>My Hobbies</h2>
+
+            <ul>
+                <li>Playing Cricket</li>
+                <li>Reading Books</li>
+                <li>Programming</li>
+                <li>Travelling</li>
+            </ul>
+
+        </section>
+
+        <!-- Ordered List -->
+        <section>
+
+            <h2>My Future Goals</h2>
+
+            <ol>
+                <li>Learn HTML and CSS</li>
+                <li>Master JavaScript</li>
+                <li>Build Real World Projects</li>
+                <li>Become a Full Stack Developer</li>
+            </ol>
+
+        </section>
+
+        <!-- Education Table -->
+        <section>
+
+            <h2>My Education</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Year</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>8th</td>
+                        <td>2022</td>
+                        <td>85%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10th</td>
+                        <td>2024</td>
+                        <td>92%</td>
+                    </tr>
+
+                    <tr>
+                        <td>12th</td>
+                        <td>2026</td>
+                        <td>89%</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact">
+
+            <h2>Contact Me</h2>
+
+            <form>
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                       placeholder="Enter Your Name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter Your Email" required>
+
+                <label for="age">Your Age</label>
+                <input type="number" id="age" min="1" max="100">
+
+                <label for="course">Select Course</label>
+
+                <select id="course">
+                    <option value="">Choose Course</option>
+                    <option>HTML</option>
+                    <option>CSS</option>
+                    <option>JavaScript</option>
+                    <option>Python</option>
+                </select>
+
+                <label for="message">Your Message</label>
+
+                <textarea id="message" rows="4"
+                          placeholder="Write Your Message"></textarea>
+
+                <button type="submit">Send Message</button>
+
+                <button type="reset">Clear Form</button>
+
+            </form>
+
+        </section>
+
+        <!-- Bina JavaScript ke Dropdown -->
+        <section>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <details>
+                <summary>What is HTML?</summary>
+                <p>HTML is used to create website structure.</p>
+            </details>
+
+            <br>
+
+            <details>
+                <summary>What is CSS?</summary>
+                <p>CSS is used to design and style websites.</p>
+            </details>
+
+        </section>
+
+    </main>
+
+    <!-- Website ka Footer -->
+    <footer>
+
+        <p>&copy; 2026 Rahul Sharma</p>
+        <small>Designed using HTML & CSS</small>
+
+    </footer>
+
+</body>
+</html>
